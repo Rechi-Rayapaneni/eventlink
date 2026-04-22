@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card p-4 shadow-sm">
+
+            <h3 class="fw-bold text-center mb-4 text-primary">Welcome Back</h3>
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                Invalid username or password.
+            </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    {{ form.password }}
+                </div>
+
+                <button class="btn btn-primary w-100">Login</button>
+            </form>
+
+            <p class="text-center mt-3">
+                New user? 
+                <a href="{% url 'register' %}" class="text-primary fw-semibold">Create Account</a>
+            </p>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

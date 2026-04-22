@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="fw-bold mb-4 text-primary">My Activity</h2>
+
+<div class="row">
+
+    <!-- CREATED EVENTS (Organizer Only) -->
+    {% if created_events %}
+    <div class="col-md-12 mb-4">
+        <div class="card p-3 shadow-sm">
+            <h4 class="fw-bold text-success">Your Created Events</h4>
+            <hr>
+            <div class="row">
+                {% for event in created_events %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        {% if event.image %}
+                        <img src="{{ event.image.url }}" class="card-img-top"
+                             style="height:170px; object-fit:cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5>{{ event.title }}</h5>
+                            <p class="text-muted">{{ event.date }} • {{ event.location }}</p>
+                            <a href="{% url 'event_detail' event.pk %}" class="btn btn-primary w-100">View Event</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No events created.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- EVENTS GOING -->
+    <div class="col-md-12 mb-4">
+        <div class="card p-3 shadow-sm">
+            <h4 class="fw-bold text-success">Events You're Going</h4>
+            <hr>
+            <div class="row">
+                {% for item in going_events %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-success">
+                        {% if item.event.image %}
+                        <img src="{{ item.event.image.url }}" class="card-img-top"
+                             style="height:170px; object-fit:cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5>{{ item.event.title }}</h5>
+                            <p class="text-muted">{{ item.event.date }} • {{ item.event.location }}</p>
+                            <span class="badge bg-success">Going</span>
+                            <a href="{% url 'event_detail' item.event.pk %}" class="btn btn-outline-success w-100 mt-2">
+                                View Event
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No Going events.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERESTED EVENTS -->
+    <div class="col-md-12 mb-4">
+        <div class="card p-3 shadow-sm">
+            <h4 class="fw-bold text-warning">Events You're Interested In</h4>
+            <hr>
+            <div class="row">
+                {% for item in interested_events %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-warning">
+                        {% if item.event.image %}
+                        <img src="{{ item.event.image.url }}" class="card-img-top"
+                             style="height:170px; object-fit:cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5>{{ item.event.title }}</h5>
+                            <p class="text-muted">{{ item.event.date }} • {{ item.event.location }}</p>
+                            <span class="badge bg-warning text-dark">Interested</span>
+                            <a href="{% url 'event_detail' item.event.pk %}" class="btn btn-outline-warning w-100 mt-2">
+                                View Event
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No interested events.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- LIKED EVENTS -->
+    <div class="col-md-12 mb-4">
+        <div class="card p-3 shadow-sm">
+            <h4 class="fw-bold text-danger">Events You Liked</h4>
+            <hr>
+            <div class="row">
+                {% for like in liked_events %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-danger">
+                        {% if like.event.image %}
+                        <img src="{{ like.event.image.url }}" class="card-img-top"
+                             style="height:170px; object-fit:cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5>{{ like.event.title }}</h5>
+                            <span class="badge bg-danger">❤️ Liked</span>
+                            <a href="{% url 'event_detail' like.event.pk %}" class="btn btn-outline-danger w-100 mt-2">
+                                View Event
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>You haven't liked any events.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMENTS -->
+    <div class="col-md-12 mb-4">
+        <div class="card p-3 shadow-sm">
+            <h4 class="fw-bold text-primary">Your Comments</h4>
+            <hr>
+            {% for c in comments %}
+            <div class="p-2 mb-2 border rounded">
+                <strong>{{ c.event.title }}</strong>  
+                <p class="mb-1">{{ c.text }}</p>
+                <small class="text-muted">{{ c.timestamp }}</small>
+            </div>
+            {% empty %}
+            <p>No comments yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
